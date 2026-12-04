@@ -11,3 +11,5 @@ __pycache__/
 runs/
 results/
 logs/
+!/task1_short_term/results/
+!/task1_short_term/logs/

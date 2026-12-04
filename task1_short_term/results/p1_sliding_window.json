@@ -1,0 +1,89 @@
+{
+  "config": {
+    "suite": "explore",
+    "policy": "sliding_window",
+    "policy_options": "{\"keep_last_steps\": 6, \"max_context_tokens\": 6000}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "react",
+    "loop_options": "{}",
+    "model": "fake",
+    "runs": 1,
+    "limit": 1,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": 8000,
+    "cache_mode": "off",
+    "cache_salt": "258847a8|run1",
+    "out": "task1_short_term\\results\\p1_sliding_window.json",
+    "run_dir": "D:\\Akaash\\UPB_DE_Study_Work\\SEM_1\\Agentic_Software_Engineering_ASE\\lab2\\lab2\\lab2\\runs",
+    "extra_modules": "task1_short_term/policies.py"
+  },
+  "summary": {
+    "label": "explore_sliding_window_none_react",
+    "tasks": 1,
+    "runs": 1,
+    "rows": 1,
+    "finished": true,
+    "success_rate": 1.0,
+    "total_prompt_tokens": 31945,
+    "total_completion_tokens": 640,
+    "mean_steps": 16.0,
+    "wall_clock_s": 0.7,
+    "calls": 16,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "explore_legacy_untested",
+      "steps": 16,
+      "stop_reason": "submitted",
+      "submitted": [
+        "src/lumen/transforms/clip_min_amount.py",
+        "src/lumen/transforms/filter_eq_score.py",
+        "src/lumen/transforms/filter_eq_weight.py",
+        "src/lumen/transforms/scale_price.py"
+      ],
+      "wall_clock_s": 0.57,
+      "peak_context_tokens": 3972,
+      "prompt_tokens": 31945,
+      "completion_tokens": 640,
+      "cached_prompt_tokens": 0,
+      "calls": 16,
+      "cache_hits": 0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "policy_stats": {
+        "policy": "sliding_window",
+        "keep_last_steps": 6,
+        "max_context_tokens": 6000,
+        "prepares": 16,
+        "last_steps_sent": 6,
+        "last_steps_dropped": 9,
+        "last_messages_sent": 14,
+        "last_context_tokens": 2789,
+        "max_context_tokens_seen": 3105
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "expected_count": 4,
+        "submitted_count": 4,
+        "missing": [],
+        "extra": []
+      },
+      "success": true,
+      "run": 1,
+      "suite": "explore",
+      "policy": "sliding_window",
+      "memory": "none",
+      "loop": "react",
+      "model": "fake",
+      "order": 1
+    }
+  ]
+}

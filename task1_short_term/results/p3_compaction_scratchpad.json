@@ -1,0 +1,89 @@
+{
+  "config": {
+    "suite": "explore",
+    "policy": "compaction_scratchpad",
+    "policy_options": "{\"max_context_tokens\": 1000, \"keep_recent_steps\": 1, \"summary_max_chars\": 6000, \"summary_input_chars\": 12000}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "react",
+    "loop_options": "{}",
+    "model": "fake",
+    "runs": 1,
+    "limit": 1,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": 8000,
+    "cache_mode": "off",
+    "cache_salt": "fe938bf5|run1",
+    "out": "task1_short_term\\results\\p3_compaction_scratchpad.json",
+    "run_dir": "D:\\Akaash\\UPB_DE_Study_Work\\SEM_1\\Agentic_Software_Engineering_ASE\\lab2\\lab2\\lab2\\runs",
+    "extra_modules": "task1_short_term/policies.py"
+  },
+  "summary": {
+    "label": "explore_compaction_scratchpad_none_react",
+    "tasks": 1,
+    "runs": 1,
+    "rows": 1,
+    "finished": true,
+    "success_rate": 1.0,
+    "total_prompt_tokens": 16678,
+    "total_completion_tokens": 1300,
+    "mean_steps": 16.0,
+    "wall_clock_s": 0.7,
+    "calls": 27,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "explore_legacy_untested",
+      "steps": 16,
+      "stop_reason": "submitted",
+      "submitted": [
+        "src/lumen/transforms/clip_min_amount.py",
+        "src/lumen/transforms/filter_eq_score.py",
+        "src/lumen/transforms/filter_eq_weight.py",
+        "src/lumen/transforms/scale_price.py"
+      ],
+      "wall_clock_s": 0.6,
+      "peak_context_tokens": 2308,
+      "prompt_tokens": 16678,
+      "completion_tokens": 1300,
+      "cached_prompt_tokens": 0,
+      "calls": 27,
+      "cache_hits": 0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "policy_stats": {
+        "policy": "compaction_scratchpad",
+        "max_context_tokens": 1000,
+        "keep_recent_steps": 1,
+        "compactions": 11,
+        "last_steps_summarized": 1,
+        "last_messages_dropped": 2,
+        "last_tokens_before": 1122,
+        "last_tokens_after": 707,
+        "scratchpad_chars": 243
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "expected_count": 4,
+        "submitted_count": 4,
+        "missing": [],
+        "extra": []
+      },
+      "success": true,
+      "run": 1,
+      "suite": "explore",
+      "policy": "compaction_scratchpad",
+      "memory": "none",
+      "loop": "react",
+      "model": "fake",
+      "order": 1
+    }
+  ]
+}

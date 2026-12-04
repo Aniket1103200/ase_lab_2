@@ -1,0 +1,88 @@
+{
+  "config": {
+    "suite": "explore",
+    "policy": "observation_shaping",
+    "policy_options": "{\"max_observation_tokens\": 400, \"keep_recent_full\": 2, \"max_list_items\": 40}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "react",
+    "loop_options": "{}",
+    "model": "fake",
+    "runs": 1,
+    "limit": 1,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": 8000,
+    "cache_mode": "off",
+    "cache_salt": "4f732d12|run1",
+    "out": "task1_short_term\\results\\p2_observation_shaping.json",
+    "run_dir": "D:\\Akaash\\UPB_DE_Study_Work\\SEM_1\\Agentic_Software_Engineering_ASE\\lab2\\lab2\\lab2\\runs",
+    "extra_modules": "task1_short_term/policies.py"
+  },
+  "summary": {
+    "label": "explore_observation_shaping_none_react",
+    "tasks": 1,
+    "runs": 1,
+    "rows": 1,
+    "finished": true,
+    "success_rate": 1.0,
+    "total_prompt_tokens": 39262,
+    "total_completion_tokens": 640,
+    "mean_steps": 16.0,
+    "wall_clock_s": 0.9,
+    "calls": 16,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "explore_legacy_untested",
+      "steps": 16,
+      "stop_reason": "submitted",
+      "submitted": [
+        "src/lumen/transforms/clip_min_amount.py",
+        "src/lumen/transforms/filter_eq_score.py",
+        "src/lumen/transforms/filter_eq_weight.py",
+        "src/lumen/transforms/scale_price.py"
+      ],
+      "wall_clock_s": 0.8,
+      "peak_context_tokens": 6548,
+      "prompt_tokens": 39262,
+      "completion_tokens": 640,
+      "cached_prompt_tokens": 0,
+      "calls": 16,
+      "cache_hits": 0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "policy_stats": {
+        "policy": "observation_shaping",
+        "max_observation_tokens": 400,
+        "keep_recent_full": 2,
+        "prepares": 16,
+        "total_observations_shaped": 44,
+        "last_observations_shaped": 7,
+        "last_tokens_before": 7215,
+        "last_tokens_after": 5681
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "expected_count": 4,
+        "submitted_count": 4,
+        "missing": [],
+        "extra": []
+      },
+      "success": true,
+      "run": 1,
+      "suite": "explore",
+      "policy": "observation_shaping",
+      "memory": "none",
+      "loop": "react",
+      "model": "fake",
+      "order": 1
+    }
+  ]
+}
