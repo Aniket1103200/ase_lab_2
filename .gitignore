@@ -8,6 +8,8 @@ __pycache__/
 .llm_cache/
 
 # created by the runner (copy the logs you submit out of runs/)
-/runs/
-/results/
-/logs/
+runs/
+results/
+logs/
+!/task1_short_term/results/
+!/task1_short_term/logs/
