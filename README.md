@@ -10,7 +10,7 @@ Starter material for Lab 2. The tasks, deadlines and grading are on the lab shee
 4. Srivallabh Tippa - 7392258
 5. Aniket Anandakumar Boryal -7400739
 
-## Task 1 commands used for execution
+## Task 1 : commands used for execution
 
 ### Commands used for full_replay, sliding_window, observation_shaping, compaction_scratchpad policies and evaluation.
 
@@ -59,6 +59,8 @@ uv run python -m task1_short_term.evaluate \
   --out-dir task1_short_term/results/full_eval_$STAMP \
   --commands-file task1_short_term/results/full_eval_$STAMP/commands.md
 ```
+
+## Task 1 : (other) commands used for execution
 
 ### Evaluation of sliding_window, observation_shaping and compaction_scratchpad policies based on a dummy fake Model.
 
