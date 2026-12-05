@@ -2,17 +2,163 @@
 
 Starter material for Lab 2. The tasks, deadlines and grading are on the lab sheet.
 
+## Group Members
+
+1. Guru Akaash Nagaraj Janthalur -7397321
+2. Yashas Purushotama - 7393419
+3. Sai Dheeraj Reddy Banda -7399879
+4. Srivallabh Tippa - 7392258
+5. Aniket Anandakumar Boryal -7400739
+
+## Task 1 commands used for execution
+
+### Commands used for full_replay, sliding_window, observation_shaping, compaction_scratchpad policies and evaluation.
+
+```
+STAMP=20261204_233154
+
+uv run python -m mini_agent.runner explore \
+  --policy full_replay \
+  --runs 3 \
+  --cache-mode off \
+  --run-dir task1_short_term/logs/full_eval_$STAMP/p0_runs \
+  --out task1_short_term/results/full_eval_$STAMP/p0_full_replay.json
+
+uv run python -m mini_agent.runner explore \
+  --policy sliding_window \
+  --policy-options '{"keep_last_steps": 6}' \
+  --runs 3 \
+  --cache-mode off \
+  --run-dir task1_short_term/logs/full_eval_$STAMP/p1_runs \
+  --out task1_short_term/results/full_eval_$STAMP/p1_sliding_window.json \
+  --extra-modules task1_short_term/policies.py
+
+uv run python -m mini_agent.runner explore \
+  --policy observation_shaping \
+  --policy-options '{"max_observation_tokens": 400, "keep_recent_full": 2}' \
+  --runs 3 \
+  --cache-mode off \
+  --run-dir task1_short_term/logs/full_eval_$STAMP/p2_runs \
+  --out task1_short_term/results/full_eval_$STAMP/p2_observation_shaping.json \
+  --extra-modules task1_short_term/policies.py
+
+uv run python -m mini_agent.runner explore \
+  --policy compaction_scratchpad \
+  --policy-options '{"max_context_tokens": 6000, "keep_recent_steps": 4}' \
+  --runs 3 \
+  --cache-mode off \
+  --run-dir task1_short_term/logs/full_eval_$STAMP/p3_runs \
+  --out task1_short_term/results/full_eval_$STAMP/p3_compaction.json \
+  --extra-modules task1_short_term/policies.py
+
+uv run python -m task1_short_term.evaluate \
+  --p0 task1_short_term/results/full_eval_$STAMP/p0_full_replay.json \
+  --p1 task1_short_term/results/full_eval_$STAMP/p1_sliding_window.json \
+  --p2 task1_short_term/results/full_eval_$STAMP/p2_observation_shaping.json \
+  --p3 task1_short_term/results/full_eval_$STAMP/p3_compaction.json \
+  --out-dir task1_short_term/results/full_eval_$STAMP \
+  --commands-file task1_short_term/results/full_eval_$STAMP/commands.md
+```
+
+### Evaluation of sliding_window, observation_shaping and compaction_scratchpad policies based on a dummy fake Model.
+
+```
+uv run python -m mini_agent.runner explore \
+  --model fake \
+  --extra-modules task1_short_term/policies.py \
+  --policy sliding_window \
+  --policy-options '{"keep_last_steps": 6}' \
+  --runs 1 \
+  --cache-mode off \
+  --out results/p1_fake_all.json
+
+uv run python -m mini_agent.runner explore \
+  --model fake \
+  --extra-modules task1_short_term/policies.py \
+  --policy observation_shaping \
+  --policy-options '{"max_observation_tokens": 400, "keep_recent_full": 2}' \
+  --runs 1 \
+  --cache-mode off \
+  --out results/p2_fake_all.json
+
+uv run python -m mini_agent.runner explore \
+  --model fake \
+  --extra-modules task1_short_term/policies.py \
+  --policy compaction_scratchpad \
+  --policy-options '{"max_context_tokens": 1000, "keep_recent_steps": 1}' \
+  --runs 1 \
+  --cache-mode off \
+  --out results/p3_fake_all.json
+```
+
+### Evaluation of sliding_window, observation_shaping and compaction_scratchpad policies based on a real Model Limit set to 1.
+
+```
+uv run python -m mini_agent.runner explore \
+  --extra-modules task1_short_term/policies.py \
+  --policy sliding_window \
+  --policy-options '{"keep_last_steps": 6}' \
+  --limit 1 \
+  --cache-mode off \
+  --out task1_short_term/results/p1_real_one.json
+
+uv run python -m mini_agent.runner explore \
+  --extra-modules task1_short_term/policies.py \
+  --policy observation_shaping \
+  --policy-options '{"max_observation_tokens": 400, "keep_recent_full": 2}' \
+  --limit 1 \
+  --cache-mode off \
+  --out task1_short_term/results/p2_real_one.json
+
+uv run python -m mini_agent.runner explore \
+  --extra-modules task1_short_term/policies.py \
+  --policy compaction_scratchpad \
+  --policy-options '{"max_context_tokens": 6000, "keep_recent_steps": 4}' \
+  --limit 1 \
+  --cache-mode off \
+  --out task1_short_term/results/p3_real_one.json
+```
+
+### Evaluation of sliding_window, observation_shaping and compaction_scratchpad policies based on a real Model with 3 Runs for each policy.
+
+```
+uv run python -m mini_agent.runner explore \
+  --extra-modules task1_short_term/policies.py \
+  --policy sliding_window \
+  --policy-options '{"keep_last_steps": 6}' \
+  --runs 3 \
+  --cache-mode off \
+  --out task1_short_term/results/p1_real_3runs.json
+
+uv run python -m mini_agent.runner explore \
+  --extra-modules task1_short_term/policies.py \
+  --policy observation_shaping \
+  --policy-options '{"max_observation_tokens": 400, "keep_recent_full": 2}' \
+  --runs 3 \
+  --cache-mode off \
+  --out task1_short_term/results/p2_real_3runs.json
+
+uv run python -m mini_agent.runner explore \
+  --extra-modules task1_short_term/policies.py \
+  --policy compaction_scratchpad \
+  --policy-options '{"max_context_tokens": 6000, "keep_recent_steps": 4}' \
+  --runs 3 \
+  --cache-mode off \
+  --out task1_short_term/results/p3_real_3runs.json
+
+```
+
 ## Access to the UPB AI Gateway (do this first)
 
 You use the same gateway access as in Lab 1. If your key from Lab 1 still works, reuse it.
 Otherwise (official guide: https://hilfe.uni-paderborn.de/AI-Gateway):
 
 1. **Activate the service** (once, if you haven't in Lab 1): log in to the Service Portal https://sp.upb.de/ with your
-   university account → *Benutzerverwaltung* → *Weitere Dienste* → tab *Lehre und Studium* → *KI-Chat-Oberfläche* →
-   *Optionen* → *Beantragen*. The request is approved automatically.
+   university account → _Benutzerverwaltung_ → _Weitere Dienste_ → tab _Lehre und Studium_ → _KI-Chat-Oberfläche_ →
+   _Optionen_ → _Beantragen_. The request is approved automatically.
 2. **Be in the university network:** the gateway only works from the university network (e.g. eduroam on campus)
    or via the university VPN. From home, connect the VPN first: https://hilfe.uni-paderborn.de/VPN_einrichten
-3. **Create a key:** open https://ai-gateway.upb.de, log in with your university account, click *API-Key erstellen*
+3. **Create a key:** open https://ai-gateway.upb.de, log in with your university account, click _API-Key erstellen_
    and copy the key (`sk-...`). Store it safely; you can't see it again.
 4. Keys **expire** after some time. If calls suddenly fail with `401`, create a new key and update your `.env`.
 5. The terms of use of the university's AI services apply to the API as well.
@@ -48,14 +194,14 @@ and `results/`. Logs you submit are copied out of `runs/` on purpose (see the la
 
 ## Models, budget and limits
 
-| Purpose | Model id | Cost |
-|---|---|---|
-| Default for all tasks (the agent, summaries, memory decisions) | `openai.gpt-6-luna` | $0.125 / 1M input tokens ($0.01 cached), $0.50 / 1M output tokens |
-| Strong model, only for Task 3 (cascade, routing) | `openai.gpt-6-sol` | $2.50 / 1M input tokens ($0.20 cached), $10 / 1M output tokens (20× luna) |
-| Weak model, Tasks 3 and 4 (cascade, routing, retries, loops) | `openai.gpt-4o-mini` | $0.15 / 1M input tokens ($0.075 cached), $0.60 / 1M output tokens; solves about half of the bench, ~30 s per task |
-| Optional free cheap tier for a cascade in Task 3 | `hs-de.openai-gpt-oss-120b` | free, ~40 s per bench task, but fails only ~1 bench task in 10 |
-| Free fallback (budget used up) | `kiconnect.qwen3.8-27b` | free, but slow: several minutes per task |
-| Embeddings (only if your memory store in Task 2 uses them) | `kiconnect.qwen3-embedding-8b` | free |
+| Purpose                                                        | Model id                       | Cost                                                                                                              |
+| -------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Default for all tasks (the agent, summaries, memory decisions) | `openai.gpt-6-luna`            | $0.125 / 1M input tokens ($0.01 cached), $0.50 / 1M output tokens                                                 |
+| Strong model, only for Task 3 (cascade, routing)               | `openai.gpt-6-sol`             | $2.50 / 1M input tokens ($0.20 cached), $10 / 1M output tokens (20× luna)                                         |
+| Weak model, Tasks 3 and 4 (cascade, routing, retries, loops)   | `openai.gpt-4o-mini`           | $0.15 / 1M input tokens ($0.075 cached), $0.60 / 1M output tokens; solves about half of the bench, ~30 s per task |
+| Optional free cheap tier for a cascade in Task 3               | `hs-de.openai-gpt-oss-120b`    | free, ~40 s per bench task, but fails only ~1 bench task in 10                                                    |
+| Free fallback (budget used up)                                 | `kiconnect.qwen3.8-27b`        | free, but slow: several minutes per task                                                                          |
+| Embeddings (only if your memory store in Task 2 uses them)     | `kiconnect.qwen3-embedding-8b` | free                                                                                                              |
 
 - **Budget:** every student has **$20 per month** on the gateway. With `gpt-6-luna`, running one suite once costs
   about one cent (a full Task 1 evaluation, 4 policies × 7 questions × 3 runs, costs about $0.20; 2 runs cost us $0.13).
@@ -78,17 +224,17 @@ and `results/`. Logs you submit are copied out of `runs/` on purpose (see the la
   long evaluations over the keys of your group. `LLMClient` retries automatically on rate limits, timeouts and
   short gateway outages (`[llm_client] ... retrying ...`, also logged as `"type": "retry"`); retries cost nothing.
 - **No `temperature`:** `gpt-6-luna` is a reasoning model and rejects the `temperature` parameter (`400 Unsupported
-  parameter`). Don't pass it. Its output tokens include hidden reasoning tokens, so don't set `max_tokens` too low.
+parameter`). Don't pass it. Its output tokens include hidden reasoning tokens, so don't set `max_tokens` too low.
 
 ## What is here
 
-| Folder | Content |
-|---|---|
-| `common/` | `llm_client.py` (gateway, logging, disk cache, cost data), `fake_model.py` |
-| `mini_agent/` | the agent: loop, tools, context-policy seam, memory seam, suite runner — see its README |
-| `environment/` | the `lumen` project and the `explore`, `sequence` and `bench` suites — see its README |
-| `pricing.json` | the prices everybody calculates with in Task 3 |
-| `runs/`, `results/` | created by the runner (logs, workspaces, results files) |
+| Folder              | Content                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `common/`           | `llm_client.py` (gateway, logging, disk cache, cost data), `fake_model.py`              |
+| `mini_agent/`       | the agent: loop, tools, context-policy seam, memory seam, suite runner — see its README |
+| `environment/`      | the `lumen` project and the `explore`, `sequence` and `bench` suites — see its README   |
+| `pricing.json`      | the prices everybody calculates with in Task 3                                          |
+| `runs/`, `results/` | created by the runner (logs, workspaces, results files)                                 |
 
 ## Three things worth knowing before you start
 
@@ -114,19 +260,19 @@ error (e.g. the gateway stays down for many minutes) is recorded with `stop_reas
 
 ## Troubleshooting
 
-| Problem | Try this |
-|---|---|
-| `Command 'uv' not found` | Install uv (step 0 above) and open a new terminal, or use the venv route without uv |
-| `401 Unauthorized` | Key missing in `.env`, or expired: create a new one at https://ai-gateway.upb.de |
-| Connection timeout / connection refused | You are outside the university network. Connect the university VPN |
-| `400 ... 'temperature' is not supported with this model` | Remove `temperature` from your own `llm.chat(...)` calls |
-| An error that mentions your budget | Your $20 for this month are used up: switch to `--model kiconnect.qwen3.8-27b`, or use a teammate's key |
-| A run seems to hang | A single request can take up to 2 minutes before it is retried, and the client waits up to a few minutes through a gateway outage. If it hangs much longer, stop it (Ctrl+C) and run again: finished calls come from the cache |
-| Rows with `stop_reason: "error"` | That task failed after all retries (gateway down, or a model error). Re-run those tasks with `--tasks id1,id2` |
-| The runner prints `calls replayed from .llm_cache` | Same code, configuration and run index as an earlier run: free, but not a new measurement. Use `--cache-mode off` for the runs you measure |
-| Explore runs end with `stop=context_limit` | That is the simulated 8000-token context window of the explore suite (Task 1), not an error |
-| `500 ... only supports single tool-calls at once` | That model can't do parallel tool calls (e.g. `meta-llama-3.1-8b`). Use one of the models in the table |
-| Two runs started in parallel write into the same directory | Give each one its own `--run-dir` |
+| Problem                                                    | Try this                                                                                                                                                                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Command 'uv' not found`                                   | Install uv (step 0 above) and open a new terminal, or use the venv route without uv                                                                                                                                            |
+| `401 Unauthorized`                                         | Key missing in `.env`, or expired: create a new one at https://ai-gateway.upb.de                                                                                                                                               |
+| Connection timeout / connection refused                    | You are outside the university network. Connect the university VPN                                                                                                                                                             |
+| `400 ... 'temperature' is not supported with this model`   | Remove `temperature` from your own `llm.chat(...)` calls                                                                                                                                                                       |
+| An error that mentions your budget                         | Your $20 for this month are used up: switch to `--model kiconnect.qwen3.8-27b`, or use a teammate's key                                                                                                                        |
+| A run seems to hang                                        | A single request can take up to 2 minutes before it is retried, and the client waits up to a few minutes through a gateway outage. If it hangs much longer, stop it (Ctrl+C) and run again: finished calls come from the cache |
+| Rows with `stop_reason: "error"`                           | That task failed after all retries (gateway down, or a model error). Re-run those tasks with `--tasks id1,id2`                                                                                                                 |
+| The runner prints `calls replayed from .llm_cache`         | Same code, configuration and run index as an earlier run: free, but not a new measurement. Use `--cache-mode off` for the runs you measure                                                                                     |
+| Explore runs end with `stop=context_limit`                 | That is the simulated 8000-token context window of the explore suite (Task 1), not an error                                                                                                                                    |
+| `500 ... only supports single tool-calls at once`          | That model can't do parallel tool calls (e.g. `meta-llama-3.1-8b`). Use one of the models in the table                                                                                                                         |
+| Two runs started in parallel write into the same directory | Give each one its own `--run-dir`                                                                                                                                                                                              |
 
 ## Rules
 
