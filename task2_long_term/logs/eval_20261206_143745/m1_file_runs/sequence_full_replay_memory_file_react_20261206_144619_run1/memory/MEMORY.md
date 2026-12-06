@@ -1,0 +1,10 @@
+# MEMORY.md (M1, loaded at the start of every task)
+
+- [1] Run the project checks with `python scripts/verify.py`; the runner executes tests and lint.  (source: python scripts/verify.py; written in seq6_validation_rule)
+- [2] Stages register with `@register("<name>")`; the registered name is used by `project.toml` and the CLI.  (source: src/lumen/core/registry.py; written in seq1_dedupe)
+- [3] Importing `lumen.transforms` registers every transform in the registry.  (source: src/lumen/transforms/__init__.py; written in seq1_dedupe)
+- [4] The schema type map in `src/lumen/validation/schema.py` recognizes `str`, `int`, `float`, and `bool`.  (source: src/lumen/validation/schema.py; written in seq6_validation_rule)
+- [5] Transform implementations live in `src/lumen/transforms/`, with unit tests in `tests/unit/`.  (source: src/lumen/transforms/drop_field_value.py; written in seq1_dedupe)
+- [6] Transform implementations are under `src/lumen/transforms/`; the `scale_value` unit tests are in `tests/unit/test_scale_value.py`.  (source: src/lumen/transforms/scale_value.py; tests/unit/test_scale_value.py; written in seq2_empty_input)
+- [7] Pipeline unit tests are located in tests/unit/test_pipeline.py.  (source: tests/unit/test_pipeline.py; written in seq3_config_key)
+- [9] Unit tests for the max-score transform are in `tests/unit/test_clip_max_score.py`.  (source: tests/unit/test_clip_max_score.py; written in seq5_migrate_legacy)

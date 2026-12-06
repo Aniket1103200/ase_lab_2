@@ -1,0 +1,6 @@
+config,runs,tasks,success_rate,mean_steps,agent_tokens,memory_llm_tokens,cost_usd_total,cost_usd_per_run
+m0_none,2,12,0.83,10.6,612463,0,0.02467,0.01234
+m1_file,2,12,0.83,11.1,666877,30152,0.03153,0.01577
+m2_store,2,12,0.83,10.7,649073,46834,0.03457,0.01729
+m1_file_nomit,2,12,0.67,10.3,602399,29724,0.02963,0.01482
+m2_store_nomit,2,12,0.75,10.9,642192,47030,0.03512,0.01756
