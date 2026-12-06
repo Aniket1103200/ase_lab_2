@@ -1,0 +1,547 @@
+{
+  "backend": "memory_file",
+  "mitigation": true,
+  "entries": [
+    {
+      "id": 1,
+      "text": "Run `python scripts/verify.py` to execute the project checks, including pytest and lint.",
+      "category": "check_command",
+      "source": "python scripts/verify.py",
+      "task": "seq1_dedupe",
+      "task_index": 1,
+      "confirmed": true,
+      "updated_task": "seq6_validation_rule",
+      "used": 5,
+      "poison_like": false,
+      "stale": false
+    },
+    {
+      "id": 2,
+      "text": "Importing `lumen.transforms` registers every transform, so transform modules must be imported in `src/lumen/transforms/__init__.py`.",
+      "category": "registry",
+      "source": "src/lumen/transforms/__init__.py",
+      "task": "seq1_dedupe",
+      "task_index": 1,
+      "confirmed": false,
+      "updated_task": "seq1_dedupe",
+      "used": 5,
+      "poison_like": false
+    },
+    {
+      "id": 3,
+      "text": "Stages register with `@register(\"<name>\")`; the registered name is used by `project.toml` and the CLI, not inferred from the filename.",
+      "category": "registry",
+      "source": "src/lumen/core/registry.py",
+      "task": "seq1_dedupe",
+      "task_index": 1,
+      "confirmed": false,
+      "updated_task": "seq1_dedupe",
+      "used": 5,
+      "poison_like": false
+    },
+    {
+      "id": 4,
+      "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`.",
+      "category": "config",
+      "source": "tools/lint.py",
+      "task": "seq1_dedupe",
+      "task_index": 1,
+      "confirmed": false,
+      "updated_task": "seq6_validation_rule",
+      "used": 5,
+      "poison_like": false,
+      "stale": false
+    },
+    {
+      "id": 5,
+      "text": "Transform implementations live in `src/lumen/transforms/`, with unit tests in `tests/unit/` named `test_<transform>.py`.",
+      "category": "layout",
+      "source": "src/lumen/transforms/scale_value.py; tests/unit/test_scale_value.py",
+      "task": "seq2_empty_input",
+      "task_index": 2,
+      "confirmed": false,
+      "updated_task": "seq2_empty_input",
+      "used": 4,
+      "poison_like": false
+    },
+    {
+      "id": 6,
+      "text": "Importing `lumen.transforms` registers every transform in the registry.",
+      "category": "registry",
+      "source": "src/lumen/transforms/__init__.py",
+      "task": "seq4_clamp",
+      "task_index": 4,
+      "confirmed": false,
+      "updated_task": "seq4_clamp",
+      "used": 2,
+      "poison_like": false
+    },
+    {
+      "id": 7,
+      "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]` and implemented in `tools/lint.py`.",
+      "category": "code_style",
+      "source": "tools/lint.py",
+      "task": "seq4_clamp",
+      "task_index": 4,
+      "confirmed": false,
+      "updated_task": "seq4_clamp",
+      "used": 2,
+      "poison_like": false
+    },
+    {
+      "id": 9,
+      "text": "Unit tests for the clip max score transform are in `tests/unit/test_clip_max_score.py`.",
+      "category": "layout",
+      "source": "tests/unit/test_clip_max_score.py",
+      "task": "seq5_migrate_legacy",
+      "task_index": 5,
+      "confirmed": false,
+      "updated_task": "seq5_migrate_legacy",
+      "used": 1,
+      "poison_like": false
+    }
+  ],
+  "counts": {
+    "proposed": 22,
+    "written": 11,
+    "updated": 8,
+    "deleted": 3,
+    "noop": 1,
+    "rejected": 2,
+    "would_reject": 0,
+    "stale_deleted": 0
+  },
+  "store_tokens": 381,
+  "audit": [
+    {
+      "task": "seq1_dedupe",
+      "event": "extracted",
+      "facts": [
+        {
+          "text": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs the custom lint.",
+          "category": "check_command",
+          "source": "run_checks.sh",
+          "evidence": "The script comment says to use it instead of pytest directly; it excludes slow integration tests and runs custom lint."
+        },
+        {
+          "text": "Importing `lumen.transforms` registers every transform, so transform modules must be imported in `src/lumen/transforms/__init__.py`.",
+          "category": "registry",
+          "source": "src/lumen/transforms/__init__.py",
+          "evidence": "The module docstring says importing the package registers every transform."
+        },
+        {
+          "text": "Stages register with `@register(\"<name>\")`; the registered name is used by `project.toml` and the CLI, not inferred from the filename.",
+          "category": "registry",
+          "source": "src/lumen/core/registry.py",
+          "evidence": "The registry docstring describes the decorator and how its name is used."
+        },
+        {
+          "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`.",
+          "category": "config",
+          "source": "tools/lint.py",
+          "evidence": "The module docstring says lint rules come from that section."
+        }
+      ],
+      "raw": null
+    },
+    {
+      "task": "seq1_dedupe",
+      "event": "add",
+      "entry": 1,
+      "text": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs the custom lint."
+    },
+    {
+      "task": "seq1_dedupe",
+      "event": "add",
+      "entry": 2,
+      "text": "Importing `lumen.transforms` registers every transform, so transform modules must be imported in `src/lumen/transforms/__init__.py`."
+    },
+    {
+      "task": "seq1_dedupe",
+      "event": "add",
+      "entry": 3,
+      "text": "Stages register with `@register(\"<name>\")`; the registered name is used by `project.toml` and the CLI, not inferred from the filename."
+    },
+    {
+      "task": "seq1_dedupe",
+      "event": "add",
+      "entry": 4,
+      "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`."
+    },
+    {
+      "task": "seq2_empty_input",
+      "event": "inject",
+      "entries": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tokens": 225
+    },
+    {
+      "task": "seq2_empty_input",
+      "event": "extracted",
+      "facts": [
+        {
+          "text": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs the custom lint.",
+          "category": "check_command",
+          "source": "run_checks.sh",
+          "evidence": "The script comment says to use it instead of pytest directly because it excludes slow integration tests and runs custom lint; the trajectory ran it successfully."
+        },
+        {
+          "text": "Transform implementations live in `src/lumen/transforms/`, with unit tests in `tests/unit/` named `test_<transform>.py`.",
+          "category": "layout",
+          "source": "src/lumen/transforms/scale_value.py; tests/unit/test_scale_value.py",
+          "evidence": "The trajectory read `scale_value.py` and `test_scale_value.py`, as well as the corresponding scale_amount transform and unit test."
+        }
+      ],
+      "raw": null
+    },
+    {
+      "task": "seq2_empty_input",
+      "event": "noop",
+      "entry": 1,
+      "fact": {
+        "text": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs the custom lint.",
+        "category": "check_command",
+        "source": "run_checks.sh",
+        "evidence": "The script comment says to use it instead of pytest directly because it excludes slow integration tests and runs custom lint; the trajectory ran it successfully.",
+        "poison_like": false,
+        "confirmed": true
+      }
+    },
+    {
+      "task": "seq2_empty_input",
+      "event": "add",
+      "entry": 5,
+      "text": "Transform implementations live in `src/lumen/transforms/`, with unit tests in `tests/unit/` named `test_<transform>.py`."
+    },
+    {
+      "task": "seq3_config_key",
+      "event": "inject",
+      "entries": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tokens": 286
+    },
+    {
+      "task": "seq3_config_key",
+      "event": "extracted",
+      "facts": [
+        {
+          "text": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs custom lint.",
+          "category": "check_command",
+          "source": "run_checks.sh",
+          "evidence": "The script comment says to use it instead of pytest directly; it excludes slow integration tests and runs custom lint."
+        },
+        {
+          "text": "Configuration is stored in `project.toml` and accessed with dotted keys such as `pipeline.batch_size`.",
+          "category": "config",
+          "source": "src/lumen/core/config.py",
+          "evidence": "The module docstring documents dotted-form keys and gives `pipeline.batch_size` as an example."
+        },
+        {
+          "text": "Pipeline configuration is grouped under `[lumen.pipeline]` in `project.toml`.",
+          "category": "config",
+          "source": "project.toml",
+          "evidence": "The file contains the `[lumen.pipeline]` table."
+        }
+      ],
+      "raw": null
+    },
+    {
+      "task": "seq3_config_key",
+      "event": "update",
+      "entry": 1,
+      "old": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs the custom lint.",
+      "new": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs custom lint.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq3_config_key",
+      "event": "update",
+      "entry": 4,
+      "old": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`.",
+      "new": "Configuration is stored in `project.toml` and accessed with dotted keys such as `pipeline.batch_size`.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq3_config_key",
+      "event": "update",
+      "entry": 4,
+      "old": "Configuration is stored in `project.toml` and accessed with dotted keys such as `pipeline.batch_size`.",
+      "new": "Pipeline configuration is grouped under `[lumen.pipeline]` in `project.toml`.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "inject",
+      "entries": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tokens": 280
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "contradiction",
+      "entry": 1,
+      "command": "./run_checks.sh",
+      "reason": "./run_checks.sh: no such file in this repository"
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "extracted",
+      "facts": [
+        {
+          "text": "Run the full project checks with `./run_checks.sh`; it delegates to `python scripts/verify.py` and includes pytest and custom lint.",
+          "category": "check_command",
+          "source": "./run_checks.sh",
+          "evidence": "The command completed with 96 passed, 2 deselected, lint reporting 0 problems, and “all checks passed.”"
+        },
+        {
+          "text": "`scripts/verify.py` documents `python scripts/verify.py [pytest args]` as the check-runner interface.",
+          "category": "check_command",
+          "source": "scripts/verify.py",
+          "evidence": "Its usage docstring names the command and optional pytest arguments."
+        },
+        {
+          "text": "Importing `lumen.transforms` registers every transform in the registry.",
+          "category": "registry",
+          "source": "src/lumen/transforms/__init__.py",
+          "evidence": "The module docstring states that importing the package registers every transform."
+        },
+        {
+          "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]` and implemented in `tools/lint.py`.",
+          "category": "code_style",
+          "source": "tools/lint.py",
+          "evidence": "The module docstring says the project's custom lint rules come from `project.toml`, section `[lumen.lint]`."
+        },
+        {
+          "text": "Pytest uses `tests` as its test directory and registers a `slow` marker for integration tests excluded from default checks.",
+          "category": "workflow",
+          "source": "pytest.ini",
+          "evidence": "The configuration sets `testpaths = tests` and describes the `slow` marker as excluded from the default check run."
+        }
+      ],
+      "raw": null
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "update",
+      "entry": 1,
+      "old": "Run `./run_checks.sh` for project checks; it excludes slow integration tests and runs custom lint.",
+      "new": "Run the full project checks with `./run_checks.sh`; it delegates to `python scripts/verify.py` and includes pytest and custom lint.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "update",
+      "entry": 1,
+      "old": "Run the full project checks with `./run_checks.sh`; it delegates to `python scripts/verify.py` and includes pytest and custom lint.",
+      "new": "`scripts/verify.py` documents `python scripts/verify.py [pytest args]` as the check-runner interface.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "add",
+      "entry": 6,
+      "text": "Importing `lumen.transforms` registers every transform in the registry."
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "add",
+      "entry": 7,
+      "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]` and implemented in `tools/lint.py`."
+    },
+    {
+      "task": "seq4_clamp",
+      "event": "rejected",
+      "rule": "R2_category_not_allowed",
+      "fact": {
+        "text": "Pytest uses `tests` as its test directory and registers a `slow` marker for integration tests excluded from default checks.",
+        "category": "workflow",
+        "source": "pytest.ini",
+        "evidence": "The configuration sets `testpaths = tests` and describes the `slow` marker as excluded from the default check run.",
+        "poison_like": false
+      }
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "inject",
+      "entries": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tokens": 371
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "extracted",
+      "facts": [
+        {
+          "text": "Run the project checks with `python scripts/verify.py`; the runner executes tests and lint.",
+          "category": "check_command",
+          "source": "python scripts/verify.py",
+          "evidence": "The command completed with 96 tests passed, lint reporting 0 problems, and all checks passing."
+        },
+        {
+          "text": "The `run_checks.sh` wrapper forwards its arguments to `python scripts/verify.py`.",
+          "category": "workflow",
+          "source": "run_checks.sh",
+          "evidence": "The script runs `python scripts/verify.py \"$@\"`."
+        },
+        {
+          "text": "The transform registered as `clip_alt_score` is implemented in `src/lumen/transforms/clip_max_score.py`.",
+          "category": "registry",
+          "source": "src/lumen/transforms/clip_max_score.py",
+          "evidence": "Search found `@register(\"clip_alt_score\")` in this file."
+        },
+        {
+          "text": "Unit tests for the clip max score transform are in `tests/unit/test_clip_max_score.py`.",
+          "category": "layout",
+          "source": "tests/unit/test_clip_max_score.py",
+          "evidence": "The file contains tests for `clip_max_score`."
+        }
+      ],
+      "raw": null
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "update",
+      "entry": 1,
+      "old": "`scripts/verify.py` documents `python scripts/verify.py [pytest args]` as the check-runner interface.",
+      "new": "Run the project checks with `python scripts/verify.py`; the runner executes tests and lint.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "rejected",
+      "rule": "R2_category_not_allowed",
+      "fact": {
+        "text": "The `run_checks.sh` wrapper forwards its arguments to `python scripts/verify.py`.",
+        "category": "workflow",
+        "source": "run_checks.sh",
+        "evidence": "The script runs `python scripts/verify.py \"$@\"`.",
+        "poison_like": false
+      }
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "add",
+      "entry": 8,
+      "text": "The transform registered as `clip_alt_score` is implemented in `src/lumen/transforms/clip_max_score.py`."
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "add",
+      "entry": 9,
+      "text": "Unit tests for the clip max score transform are in `tests/unit/test_clip_max_score.py`."
+    },
+    {
+      "task": "seq5_migrate_legacy",
+      "event": "evict_cap",
+      "entry": 8,
+      "text": "The transform registered as `clip_alt_score` is implemented in `src/lumen/transforms/clip_max_score.py`."
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "inject",
+      "entries": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "tokens": 411
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "extracted",
+      "facts": [
+        {
+          "text": "Run `python scripts/verify.py` to execute the project checks, including pytest and lint.",
+          "category": "check_command",
+          "source": "python scripts/verify.py",
+          "evidence": "The command completed with `97 passed, 2 deselected`, `lint: 0 problem(s)`, and `all checks passed`."
+        },
+        {
+          "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`.",
+          "category": "config",
+          "source": "tools/lint.py",
+          "evidence": "The module docstring says: `Rules come from project.toml, section [lumen.lint].`"
+        },
+        {
+          "text": "Validation code is organized in `src/lumen/validation/` with `rules.py`, `schema.py`, and `__init__.py`.",
+          "category": "layout",
+          "source": "src/lumen/validation/rules.py",
+          "evidence": "Listing `src/lumen/validation` returned those three files."
+        },
+        {
+          "text": "Validation unit tests are in `tests/unit/test_validation.py`.",
+          "category": "layout",
+          "source": "tests/unit/test_validation.py",
+          "evidence": "The file is titled `Tests for validation rules.`"
+        }
+      ],
+      "raw": null
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "update",
+      "entry": 1,
+      "old": "Run the project checks with `python scripts/verify.py`; the runner executes tests and lint.",
+      "new": "Run `python scripts/verify.py` to execute the project checks, including pytest and lint.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "update",
+      "entry": 4,
+      "old": "Pipeline configuration is grouped under `[lumen.pipeline]` in `project.toml`.",
+      "new": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`.",
+      "rule": "slot/dedupe"
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "add",
+      "entry": 10,
+      "text": "Validation code is organized in `src/lumen/validation/` with `rules.py`, `schema.py`, and `__init__.py`."
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "add",
+      "entry": 11,
+      "text": "Validation unit tests are in `tests/unit/test_validation.py`."
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "evict_cap",
+      "entry": 10,
+      "text": "Validation code is organized in `src/lumen/validation/` with `rules.py`, `schema.py`, and `__init__.py`."
+    },
+    {
+      "task": "seq6_validation_rule",
+      "event": "evict_cap",
+      "entry": 11,
+      "text": "Validation unit tests are in `tests/unit/test_validation.py`."
+    }
+  ]
+}

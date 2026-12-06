@@ -282,3 +282,14 @@ error (e.g. the gateway stays down for many minutes) is recorded with `stop_reas
 - No agent frameworks (LangChain, LlamaIndex, agent SDKs). Plain Python plus what is here.
 - You may change `tools.py`, but say so in your README: it changes what your numbers mean.
 - Every group member must be able to explain every part of the submission.
+
+## Task 2 : long-term memory
+
+Details (design, write policy, mitigation): `task2_long_term/README.md`.
+
+```
+uv run python -m pytest task2_long_term/test_memory.py -q     # offline tests, free
+MODEL=fake RUNS=1 bash task2_long_term/run_all.sh             # free dry run, not a measurement
+bash task2_long_term/run_all.sh                               # the measurement: M0, M1, M2, M1/M2 without mitigation; 2 runs each, gpt-6-luna, --cache-mode off
+uv run --with matplotlib python -m task2_long_term.evaluate --stamp <STAMP>   # tables + learning curve from the logs
+```

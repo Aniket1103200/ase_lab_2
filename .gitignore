@@ -13,3 +13,5 @@ results/
 logs/
 !/task1_short_term/results/
 !/task1_short_term/logs/
+!/task2_long_term/results/
+!/task2_long_term/logs/

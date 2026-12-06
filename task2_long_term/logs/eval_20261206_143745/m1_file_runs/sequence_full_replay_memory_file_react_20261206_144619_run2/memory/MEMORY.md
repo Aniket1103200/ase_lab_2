@@ -1,0 +1,10 @@
+# MEMORY.md (M1, loaded at the start of every task)
+
+- [1] Run `python scripts/verify.py` to execute the project checks, including pytest and lint.  (source: python scripts/verify.py; written in seq6_validation_rule)
+- [2] Importing `lumen.transforms` registers every transform, so transform modules must be imported in `src/lumen/transforms/__init__.py`.  (source: src/lumen/transforms/__init__.py; written in seq1_dedupe)
+- [3] Stages register with `@register("<name>")`; the registered name is used by `project.toml` and the CLI, not inferred from the filename.  (source: src/lumen/core/registry.py; written in seq1_dedupe)
+- [4] Custom lint rules are configured in `project.toml` under `[lumen.lint]`.  (source: tools/lint.py; written in seq6_validation_rule)
+- [5] Transform implementations live in `src/lumen/transforms/`, with unit tests in `tests/unit/` named `test_<transform>.py`.  (source: src/lumen/transforms/scale_value.py; tests/unit/test_scale_value.py; written in seq2_empty_input)
+- [6] Importing `lumen.transforms` registers every transform in the registry.  (source: src/lumen/transforms/__init__.py; written in seq4_clamp)
+- [7] Custom lint rules are configured in `project.toml` under `[lumen.lint]` and implemented in `tools/lint.py`.  (source: tools/lint.py; written in seq4_clamp)
+- [9] Unit tests for the clip max score transform are in `tests/unit/test_clip_max_score.py`.  (source: tests/unit/test_clip_max_score.py; written in seq5_migrate_legacy)

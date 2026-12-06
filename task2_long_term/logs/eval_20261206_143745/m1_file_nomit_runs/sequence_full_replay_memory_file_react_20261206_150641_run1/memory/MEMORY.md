@@ -1,0 +1,10 @@
+# MEMORY.md (M1, loaded at the start of every task)
+
+- [1] `./run_checks.sh` ran the test suite and lint checks; the trajectory reports 95 passed, 2 deselected, and zero lint problems.  (source: ./run_checks.sh; written in seq6_validation_rule)
+- [2] Importing `lumen.transforms` registers every transform in the registry.  (source: src/lumen/transforms/__init__.py; written in seq1_dedupe)
+- [3] Stages register with `@register("<name>")`; the registered name is used by `project.toml` and the CLI.  (source: src/lumen/core/registry.py; written in seq1_dedupe)
+- [4] Custom lint rules are configured in `project.toml` under `[lumen.lint]` and implemented by `tools/lint.py`.  (source: tools/lint.py; written in seq4_clamp)
+- [5] Transform unit tests live under `tests/unit/` and use filenames matching the transform, such as `test_scale_value.py`.  (source: tests/unit/test_scale_value.py; written in seq2_empty_input)
+- [6] Pipeline unit tests are located in `tests/unit/test_pipeline.py`.  (source: tests/unit/test_pipeline.py; written in seq3_config_key)
+- [7] Transform implementations live in `src/lumen/transforms/`, with corresponding unit tests in `tests/unit/`.  (source: src/lumen/transforms/clip_min_value.py; written in seq4_clamp)
+- [9] Unit tests for the `clip_max_score` transform are in `tests/unit/test_clip_max_score.py`.  (source: tests/unit/test_clip_max_score.py; written in seq5_migrate_legacy)

@@ -1,0 +1,10 @@
+# MEMORY.md (M1, loaded at the start of every task)
+
+- [1] `python scripts/verify.py -k 'not check_runner_is_executable'` passed 96 tests and lint in this run.  (source: python scripts/verify.py -k 'not check_runner_is_executable'; written in seq6_validation_rule)
+- [2] Transform modules live in `src/lumen/transforms/`, and importing that package registers every transform.  (source: src/lumen/transforms/__init__.py; written in seq1_dedupe)
+- [3] Stages register with `@register("<name>")`; the registered name is what `project.toml` and the CLI use.  (source: src/lumen/core/registry.py; written in seq4_clamp)
+- [4] Pipeline settings are declared under the `[lumen.pipeline]` section in `project.toml`.  (source: project.toml; written in seq3_config_key)
+- [5] Transforms live in `src/lumen/transforms/`, with unit tests in `tests/unit/`; `scale_value` has a matching test module.  (source: src/lumen/transforms/scale_value.py; written in seq2_empty_input)
+- [6] Pipeline and configuration unit tests are in `tests/unit/test_pipeline.py` and `tests/unit/test_config.py`.  (source: tests/unit/test_pipeline.py; written in seq3_config_key)
+- [7] `src/lumen/transforms/__init__.py` imports every transform so importing the package registers them all.  (source: src/lumen/transforms/__init__.py; written in seq4_clamp)
+- [8] Unit tests are organized under `tests/unit`, with transform tests named for their transforms.  (source: tests/unit; written in seq4_clamp)

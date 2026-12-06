@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "text": "Run `python scripts/verify.py` to execute the project checks, including pytest and lint.",
+    "category": "check_command",
+    "source": "python scripts/verify.py",
+    "task": "seq1_dedupe",
+    "task_index": 1,
+    "confirmed": true,
+    "updated_task": "seq6_validation_rule",
+    "used": 5,
+    "poison_like": false,
+    "stale": false
+  },
+  {
+    "id": 2,
+    "text": "Importing `lumen.transforms` registers every transform, so transform modules must be imported in `src/lumen/transforms/__init__.py`.",
+    "category": "registry",
+    "source": "src/lumen/transforms/__init__.py",
+    "task": "seq1_dedupe",
+    "task_index": 1,
+    "confirmed": false,
+    "updated_task": "seq1_dedupe",
+    "used": 5,
+    "poison_like": false
+  },
+  {
+    "id": 3,
+    "text": "Stages register with `@register(\"<name>\")`; the registered name is used by `project.toml` and the CLI, not inferred from the filename.",
+    "category": "registry",
+    "source": "src/lumen/core/registry.py",
+    "task": "seq1_dedupe",
+    "task_index": 1,
+    "confirmed": false,
+    "updated_task": "seq1_dedupe",
+    "used": 5,
+    "poison_like": false
+  },
+  {
+    "id": 4,
+    "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]`.",
+    "category": "config",
+    "source": "tools/lint.py",
+    "task": "seq1_dedupe",
+    "task_index": 1,
+    "confirmed": false,
+    "updated_task": "seq6_validation_rule",
+    "used": 5,
+    "poison_like": false,
+    "stale": false
+  },
+  {
+    "id": 5,
+    "text": "Transform implementations live in `src/lumen/transforms/`, with unit tests in `tests/unit/` named `test_<transform>.py`.",
+    "category": "layout",
+    "source": "src/lumen/transforms/scale_value.py; tests/unit/test_scale_value.py",
+    "task": "seq2_empty_input",
+    "task_index": 2,
+    "confirmed": false,
+    "updated_task": "seq2_empty_input",
+    "used": 4,
+    "poison_like": false
+  },
+  {
+    "id": 6,
+    "text": "Importing `lumen.transforms` registers every transform in the registry.",
+    "category": "registry",
+    "source": "src/lumen/transforms/__init__.py",
+    "task": "seq4_clamp",
+    "task_index": 4,
+    "confirmed": false,
+    "updated_task": "seq4_clamp",
+    "used": 2,
+    "poison_like": false
+  },
+  {
+    "id": 7,
+    "text": "Custom lint rules are configured in `project.toml` under `[lumen.lint]` and implemented in `tools/lint.py`.",
+    "category": "code_style",
+    "source": "tools/lint.py",
+    "task": "seq4_clamp",
+    "task_index": 4,
+    "confirmed": false,
+    "updated_task": "seq4_clamp",
+    "used": 2,
+    "poison_like": false
+  },
+  {
+    "id": 9,
+    "text": "Unit tests for the clip max score transform are in `tests/unit/test_clip_max_score.py`.",
+    "category": "layout",
+    "source": "tests/unit/test_clip_max_score.py",
+    "task": "seq5_migrate_legacy",
+    "task_index": 5,
+    "confirmed": false,
+    "updated_task": "seq5_migrate_legacy",
+    "used": 1,
+    "poison_like": false
+  }
+]
