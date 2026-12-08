@@ -1,0 +1,24 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline.errors` being a class-level list shared by all pipeline instances. Each `Pipeline` now initializes its own error list, so successful pipelines no longer report errors from other runs. Verified with `./run_checks.sh` (90 passed, lint clean).",
+  "wall_clock_s": 23.47,
+  "peak_context_tokens": 6228,
+  "prompt_tokens": 39891,
+  "completion_tokens": 1345,
+  "cached_prompt_tokens": 0,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.19s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the money helpers in `src/lumen/util/money.py`: `to_cents` now applies the sign to the full amount, including cents, and `format_cents` formats negative values without floor-division errors. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 82.49,
+  "peak_context_tokens": 4722,
+  "prompt_tokens": 21142,
+  "completion_tokens": 1388,
+  "cached_prompt_tokens": 15848,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

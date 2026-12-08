@@ -1,0 +1,30 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fix validation record numbering in validate_all function. All tests passed."
+  ],
+  "wall_clock_s": 34.11,
+  "peak_context_tokens": 5714,
+  "prompt_tokens": 35826,
+  "completion_tokens": 959,
+  "cached_prompt_tokens": 29696,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 1
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.08s\n"
+  },
+  "success": true
+}

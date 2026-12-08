@@ -1,0 +1,28 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 67,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 195.44,
+  "peak_context_tokens": 20914,
+  "prompt_tokens": 702430,
+  "completion_tokens": 2558,
+  "cached_prompt_tokens": 654464,
+  "calls": 67,
+  "cache_hits": 0,
+  "tool_calls": 67,
+  "tool_errors": 13,
+  "policy_stats": {
+    "loop": {
+      "attempts": 3
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "core.pipeline import Pipeline\nE     File \"/root/lab2/task3_economics/logs/retry_fresh/bench_full_replay_none_retry_fresh_20261208_200324_run3/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 14\nE       13.1 |         self.finished_successfully: bool = False\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: illegal target for annotation\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s\n"
+  },
+  "success": false
+}

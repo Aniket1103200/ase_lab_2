@@ -1,0 +1,1 @@
+Fixed handling of negative amounts (refunds) in the `ClipMinAmount` transformation by allowing negative values to pass through by adjusting the logic to maintain only non-negative minimum clipping.

@@ -1,0 +1,32 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 15,
+  "stop_reason": "submitted",
+  "submitted": "Fixed shared pipeline errors by initializing `errors` as an instance attribute in `Pipeline.__init__` rather than a mutable class attribute. This prevents one pipeline's captured errors from appearing in another pipeline's report. Verified with `./run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 38.62,
+  "peak_context_tokens": 6747,
+  "prompt_tokens": 57623,
+  "completion_tokens": 1372,
+  "cached_prompt_tokens": 43298,
+  "calls": 16,
+  "cache_hits": 0,
+  "tool_calls": 21,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "judge_rejected",
+      "reason": "The new initializer that creates `self.errors` is immediately overridden by the second `__init__`, so pipelines still lack an instance `errors` list and fail when recording an error.",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.15s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_str` in `src/lumen/util/text.py` to return an empty string for `None`, while continuing to convert other values with `str()`. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+  "wall_clock_s": 19.96,
+  "peak_context_tokens": 4915,
+  "prompt_tokens": 16301,
+  "completion_tokens": 462,
+  "cached_prompt_tokens": 10961,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.20s\n"
+  },
+  "success": true
+}

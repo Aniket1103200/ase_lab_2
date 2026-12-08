@@ -1,0 +1,24 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "The CsvSource class now correctly prioritizes the delimiter argument over the configuration setting, and all tests passed successfully.",
+  "wall_clock_s": 24.29,
+  "peak_context_tokens": 3550,
+  "prompt_tokens": 14797,
+  "completion_tokens": 557,
+  "cached_prompt_tokens": 10880,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.14s\n"
+  },
+  "success": true
+}

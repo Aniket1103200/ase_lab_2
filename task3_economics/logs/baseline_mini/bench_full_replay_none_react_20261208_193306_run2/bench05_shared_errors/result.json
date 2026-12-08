@@ -1,0 +1,24 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 146.49,
+  "peak_context_tokens": 22718,
+  "prompt_tokens": 327192,
+  "completion_tokens": 818,
+  "cached_prompt_tokens": 302080,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "    from lumen.core.errors import LumenError\nsrc/lumen/__init__.py:3: in <module>\n    from lumen.core.pipeline import Pipeline\nE     File \"/root/lab2/task3_economics/logs/baseline_mini/bench_full_replay_none_react_20261208_193306_run2/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 14\nE       self.errors.clear()\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s\n"
+  },
+  "success": false
+}

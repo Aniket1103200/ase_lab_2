@@ -1,0 +1,24 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents` to treat the final period or comma as the decimal separator while removing earlier separators as thousands markers. Large European-formatted amounts such as `1.234,56 EUR` now parse correctly. Project checks pass: 90 passed, 2 deselected; lint clean.",
+  "wall_clock_s": 84.91,
+  "peak_context_tokens": 5567,
+  "prompt_tokens": 24998,
+  "completion_tokens": 1166,
+  "cached_prompt_tokens": 0,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.14s\n"
+  },
+  "success": true
+}

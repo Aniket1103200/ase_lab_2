@@ -1,0 +1,1 @@
+Fixed an issue in the pipeline where errors from other runs were reported. Updated the errors list in 'src/lumen/core/pipeline.py' to ensure it only contains errors from the current run. Verified that all checks and tests have passed.

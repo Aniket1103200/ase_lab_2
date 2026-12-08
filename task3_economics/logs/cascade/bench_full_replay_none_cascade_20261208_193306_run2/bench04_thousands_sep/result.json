@@ -1,0 +1,32 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 19,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` to recognize the last period or comma as the decimal separator, so `1.234,56 EUR` parses as 123456 cents. Project checks pass: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 114.9,
+  "peak_context_tokens": 6169,
+  "prompt_tokens": 68896,
+  "completion_tokens": 1811,
+  "cached_prompt_tokens": 55158,
+  "calls": 19,
+  "cache_hits": 0,
+  "tool_calls": 25,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "checks_failed",
+      "reason": "",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.13s\n"
+  },
+  "success": true
+}

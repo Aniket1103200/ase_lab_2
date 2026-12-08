@@ -1,0 +1,56 @@
+  run 1/3 -> task3_economics/logs/baseline_mini/bench_full_replay_none_react_20261208_193306_run1
+    bench01_to_str_none          OK  steps=8   tokens=14239    peak_ctx=3243    stop=submitted
+    bench02_validation_index     FAIL steps=18  tokens=67304    peak_ctx=6570    stop=submitted
+    bench03_negative_amounts     FAIL steps=12  tokens=35992    peak_ctx=5376    stop=submitted
+    bench04_thousands_sep        FAIL steps=11  tokens=32300    peak_ctx=5077    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench05_shared_errors        FAIL steps=7   tokens=17913    peak_ctx=4348    stop=submitted
+    bench06_csv_delimiter        OK  steps=8   tokens=14621    peak_ctx=3335    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=10534    peak_ctx=3155    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench08_default_stages       OK  steps=11  tokens=28167    peak_ctx=4518    stop=submitted
+    bench09_project_root         OK  steps=8   tokens=19421    peak_ctx=4362    stop=submitted
+    bench10_deprecated_decorator OK  steps=20  tokens=99789    peak_ctx=8382    stop=submitted
+  run 2/3 -> task3_economics/logs/baseline_mini/bench_full_replay_none_react_20261208_193306_run2
+[llm_client] RateLimitError, retrying in 60s ...
+    bench01_to_str_none          OK  steps=8   tokens=15712    peak_ctx=3526    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench02_validation_index     FAIL steps=22  tokens=81606    peak_ctx=8480    stop=submitted
+    bench03_negative_amounts     FAIL steps=10  tokens=19782    peak_ctx=3625    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench04_thousands_sep        FAIL steps=13  tokens=33277    peak_ctx=4712    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench05_shared_errors        FAIL steps=30  tokens=328010   peak_ctx=22718   stop=max_steps
+    bench06_csv_delimiter        OK  steps=8   tokens=15354    peak_ctx=3550    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=10664    peak_ctx=3197    stop=submitted
+    bench08_default_stages       FAIL steps=13  tokens=35954    peak_ctx=5073    stop=submitted
+    bench09_project_root         OK  steps=8   tokens=16394    peak_ctx=3799    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench10_deprecated_decorator FAIL steps=30  tokens=213140   peak_ctx=14187   stop=max_steps
+  run 3/3 -> task3_economics/logs/baseline_mini/bench_full_replay_none_react_20261208_193306_run3
+    bench01_to_str_none          OK  steps=9   tokens=27594    peak_ctx=5193    stop=submitted
+    bench02_validation_index     FAIL steps=30  tokens=149476   peak_ctx=9225    stop=max_steps
+    bench03_negative_amounts     FAIL steps=16  tokens=65415    peak_ctx=7627    stop=submitted
+    bench04_thousands_sep        FAIL steps=28  tokens=200000   peak_ctx=13322   stop=submitted
+    bench05_shared_errors        FAIL steps=12  tokens=43627    peak_ctx=6019    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=10564    peak_ctx=3205    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=10067    peak_ctx=3031    stop=submitted
+    bench08_default_stages       FAIL steps=30  tokens=121403   peak_ctx=7396    stop=max_steps
+    bench09_project_root         OK  steps=10  tokens=27640    peak_ctx=4066    stop=submitted
+    bench10_deprecated_decorator FAIL steps=28  tokens=247615   peak_ctx=15974   stop=submitted
+
+{
+  "label": "bench_full_replay_none_react",
+  "tasks": 10,
+  "runs": 3,
+  "rows": 30,
+  "finished": true,
+  "success_rate": 0.467,
+  "total_prompt_tokens": 1989617,
+  "total_completion_tokens": 23957,
+  "mean_steps": 14.4,
+  "wall_clock_s": 1472.2,
+  "calls": 432,
+  "cache_hits": 0
+}
+results: task3_economics/results/runner_baseline_mini.json

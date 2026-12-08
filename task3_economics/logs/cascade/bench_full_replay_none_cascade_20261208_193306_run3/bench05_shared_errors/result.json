@@ -1,0 +1,32 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 18,
+  "stop_reason": "submitted",
+  "submitted": "Changed `Pipeline.errors` from a class-level list to an instance-level list initialized in `__init__`, preventing error state from being shared across pipeline runs. Verified with `./run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 36.34,
+  "peak_context_tokens": 5771,
+  "prompt_tokens": 52073,
+  "completion_tokens": 1547,
+  "cached_prompt_tokens": 39421,
+  "calls": 19,
+  "cache_hits": 0,
+  "tool_calls": 24,
+  "tool_errors": 1,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "judge_rejected",
+      "reason": "The shared cross-pipeline errors are avoided, but a clean pipeline now has `.errors is None` instead of a list, breaking callers that inspect or iterate the previously list-valued attribute.",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.14s\n"
+  },
+  "success": true
+}

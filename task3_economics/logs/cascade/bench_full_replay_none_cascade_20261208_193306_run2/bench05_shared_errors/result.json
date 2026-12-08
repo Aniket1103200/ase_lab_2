@@ -1,0 +1,32 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 37,
+  "stop_reason": "submitted",
+  "submitted": "Fixed shared pipeline errors by initializing `errors` per `Pipeline` instance instead of as a class-level mutable list. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 98.81,
+  "peak_context_tokens": 15764,
+  "prompt_tokens": 310207,
+  "completion_tokens": 2719,
+  "cached_prompt_tokens": 284712,
+  "calls": 37,
+  "cache_hits": 0,
+  "tool_calls": 48,
+  "tool_errors": 11,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "not_submitted",
+      "reason": "max_steps",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.16s\n"
+  },
+  "success": true
+}

@@ -19,6 +19,9 @@
 
 ## Aniket Anandakumar Boryal -7400739
 
+- Task 3: cost report, two cost levers (prefix caching and cascade) and the retry measurement, built and run with Claude Code.
+- Analysed the results and presented the Task 3 part of the video.
+
 ## Common contributions done
 
 - Setup and Understand the usage of opencode agent and metrics estimation analysis.

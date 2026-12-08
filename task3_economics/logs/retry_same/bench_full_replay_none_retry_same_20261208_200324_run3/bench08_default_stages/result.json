@@ -1,0 +1,30 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": [
+    "In the Pipeline class, changed the attribute initialization from config.get(\"pipeline.default_stage\", []) to config.get(\"pipeline.default_stages\", []) to match the project.toml configuration."
+  ],
+  "wall_clock_s": 30.23,
+  "peak_context_tokens": 4657,
+  "prompt_tokens": 31839,
+  "completion_tokens": 335,
+  "cached_prompt_tokens": 26368,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 1
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.08s\n"
+  },
+  "success": true
+}

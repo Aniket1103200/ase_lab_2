@@ -293,3 +293,15 @@ MODEL=fake RUNS=1 bash task2_long_term/run_all.sh             # free dry run, no
 bash task2_long_term/run_all.sh                               # the measurement: M0, M1, M2, M1/M2 without mitigation; 2 runs each, gpt-6-luna, --cache-mode off
 uv run --with matplotlib python -m task2_long_term.evaluate --stamp <STAMP>   # tables + learning curve from the logs
 ```
+
+## Task 3 : economics
+
+Details, method and limits: `task3_economics/README.md`. Recommendation: `task3_economics/recommendation.md`.
+
+```
+# all measurements (Linux or WSL, university network or VPN, key in .env; move task3_economics/logs away first)
+PYTHON=.venv/bin/python bash task3_economics/run_all.sh
+
+# recompute all tables from the submitted logs, without the gateway
+uv run python task3_economics/cost_report.py task3_economics/logs --out task3_economics/results
+```

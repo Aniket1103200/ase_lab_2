@@ -1,0 +1,30 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the default stages in the Pipeline class by changing the configuration retrieval from `pipeline.default_stage` to `pipeline.default_stages` so that the configured default stages are applied correctly. All project checks passed successfully."
+  ],
+  "wall_clock_s": 19.64,
+  "peak_context_tokens": 4799,
+  "prompt_tokens": 30464,
+  "completion_tokens": 339,
+  "cached_prompt_tokens": 24704,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 1
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.08s\n"
+  },
+  "success": true
+}

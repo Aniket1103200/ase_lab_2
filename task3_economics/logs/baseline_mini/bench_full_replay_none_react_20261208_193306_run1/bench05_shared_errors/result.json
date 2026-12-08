@@ -1,0 +1,27 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Changed the errors attribute to default to None in the Pipeline class.",
+    "Added a check to ensure the errors list is initialized before appending error messages."
+  ],
+  "wall_clock_s": 77.62,
+  "peak_context_tokens": 4348,
+  "prompt_tokens": 17550,
+  "completion_tokens": 363,
+  "cached_prompt_tokens": 12672,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "alse)\n        assert pipeline.run([{\"value\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert None == ['Broken: broken']\nE        +  where None = <lumen.core.pipeline.Pipeline object at 0x71a6d6d4ad80>.errors\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.06s\n"
+  },
+  "success": false
+}

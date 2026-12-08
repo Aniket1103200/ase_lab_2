@@ -1,0 +1,32 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 21,
+  "stop_reason": "submitted",
+  "submitted": "Fixed default pipeline initialization in `src/lumen/core/pipeline.py`: it now reads the configured `pipeline.default_stages` key and imports `lumen.transforms` to ensure configured stages are registered before instantiation. Explicit stage lists (including an empty list) remain unchanged.\n\nVerification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean), and integration tests passed (2 passed).",
+  "wall_clock_s": 54.56,
+  "peak_context_tokens": 7617,
+  "prompt_tokens": 75273,
+  "completion_tokens": 1893,
+  "cached_prompt_tokens": 61452,
+  "calls": 21,
+  "cache_hits": 0,
+  "tool_calls": 34,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "checks_failed",
+      "reason": "",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.12s\n"
+  },
+  "success": true
+}

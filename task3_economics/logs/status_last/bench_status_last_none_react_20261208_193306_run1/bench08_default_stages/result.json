@@ -1,0 +1,24 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the default pipeline in `src/lumen/core/pipeline.py`: it now reads the configured `pipeline.default_stages` key and ensures transforms are imported and registered before resolving those stages. Explicit `stages=[]` remains an empty pipeline.\n\nVerified with `./run_checks.sh` (90 passed; lint clean) and the integration tests (2 passed).",
+  "wall_clock_s": 95.04,
+  "peak_context_tokens": 9745,
+  "prompt_tokens": 73182,
+  "completion_tokens": 1945,
+  "cached_prompt_tokens": 62526,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 26,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.15s\n"
+  },
+  "success": true
+}

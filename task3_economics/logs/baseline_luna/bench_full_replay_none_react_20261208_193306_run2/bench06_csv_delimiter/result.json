@@ -1,0 +1,24 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed CsvSource delimiter selection: an explicitly supplied delimiter is now used directly, while the project configuration remains the fallback only when delimiter is None. Verified with ./run_checks.sh: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 13.61,
+  "peak_context_tokens": 4455,
+  "prompt_tokens": 20951,
+  "completion_tokens": 576,
+  "cached_prompt_tokens": 16055,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.14s\n"
+  },
+  "success": true
+}

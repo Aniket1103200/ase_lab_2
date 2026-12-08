@@ -1,0 +1,32 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 20,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the record numbering in the validation error messages in `src/lumen/validation/rules.py`. The errors were adjusted from being 1-based to 0-based indexing.",
+  "wall_clock_s": 45.14,
+  "peak_context_tokens": 5483,
+  "prompt_tokens": 54439,
+  "completion_tokens": 1401,
+  "cached_prompt_tokens": 47104,
+  "calls": 21,
+  "cache_hits": 0,
+  "tool_calls": 20,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 1,
+      "escalated": false,
+      "signal": null,
+      "reason": "The change makes missing-field errors use the same zero-based record index as empty-record errors, fixing the inconsistent numbering in validate_all.",
+      "weak_solved": true
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "success": true
+}

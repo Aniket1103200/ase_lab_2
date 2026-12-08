@@ -1,0 +1,26 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Cleared the errors list at the beginning of the run method in the Pipeline class to ensure errors from previous runs do not persist."
+  ],
+  "wall_clock_s": 22.47,
+  "peak_context_tokens": 6019,
+  "prompt_tokens": 43129,
+  "completion_tokens": 498,
+  "cached_prompt_tokens": 36352,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "ne(stages=[Fine()], fail_fast=False)\n        assert clean.run([{\"value\": 1}]) == [{\"value\": 1}]\n        assert clean.errors == []\n>       assert failing.errors == [\"Broken: broken\"]\nE       AssertionError: assert [] == ['Broken: broken']\nE         \nE         Right contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\n1 failed, 1 passed in 0.02s\n"
+  },
+  "success": false
+}

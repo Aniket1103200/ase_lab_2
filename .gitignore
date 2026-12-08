@@ -15,3 +15,5 @@ logs/
 !/task1_short_term/logs/
 !/task2_long_term/results/
 !/task2_long_term/logs/
+!/task3_economics/results/
+!/task3_economics/logs/

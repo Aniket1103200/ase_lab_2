@@ -1,0 +1,56 @@
+  run 1/3 -> task3_economics/logs/status_last/bench_status_last_none_react_20261208_193306_run1
+    bench01_to_str_none          OK  steps=6   tokens=22878    peak_ctx=5704    stop=submitted
+    bench02_validation_index     OK  steps=6   tokens=20551    peak_ctx=5038    stop=submitted
+    bench03_negative_amounts     OK  steps=8   tokens=33480    peak_ctx=5996    stop=submitted
+    bench04_thousands_sep        OK  steps=7   tokens=28038    peak_ctx=5805    stop=submitted
+    bench05_shared_errors        OK  steps=8   tokens=33978    peak_ctx=6113    stop=submitted
+    bench06_csv_delimiter        OK  steps=8   tokens=27197    peak_ctx=5160    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=14681    peak_ctx=3403    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench08_default_stages       OK  steps=10  tokens=75127    peak_ctx=9745    stop=submitted
+    bench09_project_root         OK  steps=6   tokens=23297    peak_ctx=5814    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench10_deprecated_decorator OK  steps=8   tokens=48095    peak_ctx=9434    stop=submitted
+  run 2/3 -> task3_economics/logs/status_last/bench_status_last_none_react_20261208_193306_run2
+    bench01_to_str_none          OK  steps=6   tokens=20667    peak_ctx=5107    stop=submitted
+    bench02_validation_index     OK  steps=9   tokens=36225    peak_ctx=5530    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench03_negative_amounts     OK  steps=7   tokens=22530    peak_ctx=4722    stop=submitted
+    bench04_thousands_sep        OK  steps=9   tokens=40905    peak_ctx=5862    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench05_shared_errors        OK  steps=6   tokens=22951    peak_ctx=5758    stop=submitted
+    bench06_csv_delimiter        OK  steps=7   tokens=25402    peak_ctx=5166    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=12948    peak_ctx=2972    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench08_default_stages       OK  steps=12  tokens=78448    peak_ctx=8734    stop=submitted
+    bench09_project_root         OK  steps=7   tokens=32487    peak_ctx=7165    stop=submitted
+    bench10_deprecated_decorator OK  steps=6   tokens=25158    peak_ctx=6282    stop=submitted
+  run 3/3 -> task3_economics/logs/status_last/bench_status_last_none_react_20261208_193306_run3
+[llm_client] RateLimitError, retrying in 60s ...
+    bench01_to_str_none          OK  steps=7   tokens=32016    peak_ctx=6515    stop=submitted
+    bench02_validation_index     OK  steps=6   tokens=20111    peak_ctx=4877    stop=submitted
+    bench03_negative_amounts     OK  steps=7   tokens=22932    peak_ctx=4679    stop=submitted
+    bench04_thousands_sep        OK  steps=8   tokens=37106    peak_ctx=6169    stop=submitted
+    bench05_shared_errors        OK  steps=6   tokens=22997    peak_ctx=5802    stop=submitted
+    bench06_csv_delimiter        OK  steps=7   tokens=22847    peak_ctx=4751    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=15074    peak_ctx=3619    stop=submitted
+    bench08_default_stages       OK  steps=9   tokens=52895    peak_ctx=8216    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench09_project_root         OK  steps=7   tokens=35438    peak_ctx=7897    stop=submitted
+    bench10_deprecated_decorator OK  steps=6   tokens=31314    peak_ctx=8330    stop=submitted
+
+{
+  "label": "bench_status_last_none_react",
+  "tasks": 10,
+  "runs": 3,
+  "rows": 30,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 911755,
+  "total_completion_tokens": 26018,
+  "mean_steps": 7.23,
+  "wall_clock_s": 1025.1,
+  "calls": 217,
+  "cache_hits": 0
+}
+results: task3_economics/results/runner_status_last.json

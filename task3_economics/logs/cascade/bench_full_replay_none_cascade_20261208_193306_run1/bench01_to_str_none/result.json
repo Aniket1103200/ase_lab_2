@@ -1,0 +1,32 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 19,
+  "stop_reason": "submitted",
+  "submitted": "The `to_str` function was updated to return an empty string for None values in `src/lumen/util/text.py`, and all tests passed successfully.",
+  "wall_clock_s": 46.23,
+  "peak_context_tokens": 5621,
+  "prompt_tokens": 54459,
+  "completion_tokens": 1000,
+  "cached_prompt_tokens": 47360,
+  "calls": 20,
+  "cache_hits": 0,
+  "tool_calls": 19,
+  "tool_errors": 1,
+  "policy_stats": {
+    "loop": {
+      "attempts": 1,
+      "escalated": false,
+      "signal": null,
+      "reason": "`to_str` now converts `None` to an empty string while preserving the existing string conversion for all other values, fixing the reported empty-field behavior.",
+      "weak_solved": true
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.09s\n"
+  },
+  "success": true
+}

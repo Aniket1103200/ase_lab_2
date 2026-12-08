@@ -1,0 +1,28 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 58,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the issue with the Pipeline class in src/lumen/core/pipeline.py regarding shared errors. Changed the definition of 'errors' from a class variable to an instance variable. Now, each instance maintains its own list of errors. Verified that all tests pass after the changes.",
+  "wall_clock_s": 143.83,
+  "peak_context_tokens": 21124,
+  "prompt_tokens": 407546,
+  "completion_tokens": 3361,
+  "cached_prompt_tokens": 370176,
+  "calls": 58,
+  "cache_hits": 0,
+  "tool_calls": 60,
+  "tool_errors": 5,
+  "policy_stats": {
+    "loop": {
+      "attempts": 3
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "lue\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert ['Broken: bro...oken: broken'] == ['Broken: broken']\nE         \nE         Left contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.02s\n"
+  },
+  "success": false
+}

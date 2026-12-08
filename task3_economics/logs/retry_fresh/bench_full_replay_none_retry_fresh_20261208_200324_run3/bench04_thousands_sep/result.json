@@ -1,0 +1,28 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 47,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 125.8,
+  "peak_context_tokens": 14203,
+  "prompt_tokens": 289386,
+  "completion_tokens": 3234,
+  "cached_prompt_tokens": 263936,
+  "calls": 47,
+  "cache_hits": 0,
+  "tool_calls": 52,
+  "tool_errors": 7,
+  "policy_stats": {
+    "loop": {
+      "attempts": 3
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "p.py:5: AssertionError\n________________________ test_simple_amounts_still_work ________________________\n\n    def test_simple_amounts_still_work():\n>       assert to_cents(\"12,50\") == 1250\nE       AssertionError: assert 125000 == 1250\nE        +  where 125000 = to_cents('12,50')\n\ntests/hidden/test_bench04_thousands_sep.py:11: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_thousands_separators\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_simple_amounts_still_work\n2 failed in 0.02s\n"
+  },
+  "success": false
+}

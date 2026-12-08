@@ -1,0 +1,30 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the deprecated decorator to return the result of the function call instead of None, ensuring transforms return the expected records. All tests now pass."
+  ],
+  "wall_clock_s": 32.93,
+  "peak_context_tokens": 5814,
+  "prompt_tokens": 32643,
+  "completion_tokens": 310,
+  "cached_prompt_tokens": 25984,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 1
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.07s\n"
+  },
+  "success": true
+}

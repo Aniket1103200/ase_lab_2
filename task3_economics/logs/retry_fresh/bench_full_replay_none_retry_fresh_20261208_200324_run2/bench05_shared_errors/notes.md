@@ -1,0 +1,1 @@
+Fixed the issue with the Pipeline class in src/lumen/core/pipeline.py regarding shared errors. Changed the definition of 'errors' from a class variable to an instance variable. Now, each instance maintains its own list of errors. Verified that all tests pass after the changes.

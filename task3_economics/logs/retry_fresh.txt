@@ -1,0 +1,37 @@
+  run 1/3 -> task3_economics/logs/retry_fresh/bench_full_replay_none_retry_fresh_20261208_200324_run1
+    bench02_validation_index     OK  steps=13  tokens=34813    peak_ctx=5091    stop=submitted
+    bench03_negative_amounts     FAIL steps=49  tokens=211190   peak_ctx=9692    stop=submitted
+    bench04_thousands_sep        OK  steps=9   tokens=24146    peak_ctx=5174    stop=submitted
+    bench05_shared_errors        FAIL steps=51  tokens=286501   peak_ctx=13439   stop=submitted
+    bench08_default_stages       OK  steps=12  tokens=30300    peak_ctx=4571    stop=submitted
+    bench10_deprecated_decorator FAIL steps=83  tokens=644911   peak_ctx=17619   stop=max_steps
+  run 2/3 -> task3_economics/logs/retry_fresh/bench_full_replay_none_retry_fresh_20261208_200324_run2
+    bench02_validation_index     OK  steps=11  tokens=31689    peak_ctx=5489    stop=submitted
+    bench03_negative_amounts     FAIL steps=48  tokens=144048   peak_ctx=6442    stop=submitted
+    bench04_thousands_sep        FAIL steps=22  tokens=44429    peak_ctx=3862    stop=submitted
+    bench05_shared_errors        FAIL steps=58  tokens=410907   peak_ctx=21124   stop=submitted
+    bench08_default_stages       FAIL steps=55  tokens=208072   peak_ctx=8582    stop=submitted
+    bench10_deprecated_decorator FAIL steps=76  tokens=756441   peak_ctx=20080   stop=max_steps
+  run 3/3 -> task3_economics/logs/retry_fresh/bench_full_replay_none_retry_fresh_20261208_200324_run3
+    bench02_validation_index     FAIL steps=90  tokens=532010   peak_ctx=14432   stop=max_steps
+    bench03_negative_amounts     FAIL steps=36  tokens=125542   peak_ctx=9696    stop=submitted
+    bench04_thousands_sep        FAIL steps=47  tokens=292620   peak_ctx=14203   stop=max_steps
+    bench05_shared_errors        FAIL steps=67  tokens=704988   peak_ctx=20914   stop=max_steps
+    bench08_default_stages       OK  steps=10  tokens=26482    peak_ctx=4553    stop=submitted
+    bench10_deprecated_decorator OK  steps=12  tokens=32953    peak_ctx=5814    stop=submitted
+
+{
+  "label": "bench_full_replay_none_retry_fresh",
+  "tasks": 6,
+  "runs": 3,
+  "rows": 18,
+  "finished": true,
+  "success_rate": 0.333,
+  "total_prompt_tokens": 4492183,
+  "total_completion_tokens": 49859,
+  "mean_steps": 41.61,
+  "wall_clock_s": 2057.1,
+  "calls": 749,
+  "cache_hits": 0
+}
+results: task3_economics/results/runner_retry_fresh.json

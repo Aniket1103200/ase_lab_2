@@ -1,0 +1,24 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the shared error state in `src/lumen/core/pipeline.py`: `.errors` was a mutable class attribute, so errors accumulated across pipeline instances. It is now initialized separately for each pipeline instance. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 16.61,
+  "peak_context_tokens": 6737,
+  "prompt_tokens": 25870,
+  "completion_tokens": 681,
+  "cached_prompt_tokens": 18637,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.13s\n"
+  },
+  "success": true
+}

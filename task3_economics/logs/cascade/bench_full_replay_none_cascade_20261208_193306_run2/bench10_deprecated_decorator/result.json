@@ -1,0 +1,32 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 25,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the deprecated decorator in `src/lumen/util/deprecation.py` to return the wrapped function\u2019s result instead of discarding it and returning `None`. Verified with `./run_checks.sh`: all checks passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 56.78,
+  "peak_context_tokens": 13826,
+  "prompt_tokens": 175993,
+  "completion_tokens": 1967,
+  "cached_prompt_tokens": 152726,
+  "calls": 26,
+  "cache_hits": 0,
+  "tool_calls": 41,
+  "tool_errors": 1,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "judge_rejected",
+      "reason": "ScaleValue.apply still lacks `return out`, so it continues to return `None` instead of the transformed records.",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.14s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 31,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents` to apply a leading sign to the complete parsed amount, including refunds with fractional cents. Fixed `format_cents` to format negative values using the absolute amount and an explicit minus sign, including values between -1 and -99 cents. `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 73.22,
+  "peak_context_tokens": 10611,
+  "prompt_tokens": 117806,
+  "completion_tokens": 3252,
+  "cached_prompt_tokens": 100497,
+  "calls": 31,
+  "cache_hits": 0,
+  "tool_calls": 61,
+  "tool_errors": 11,
+  "policy_stats": {
+    "loop": {
+      "attempts": 2,
+      "escalated": true,
+      "signal": "no_source_change",
+      "reason": "",
+      "weak_solved": false
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.13s\n"
+  },
+  "success": true
+}

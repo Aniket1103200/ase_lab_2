@@ -1,0 +1,1 @@
+- The validate_all function adds 1 to the record index when reporting missing fields (index + 1) but does not adjust the index for empty records (index). This inconsistency might lead to confusion in error reporting, as the reported record numbers can differ depending on whether fields are missing or the record is empty.

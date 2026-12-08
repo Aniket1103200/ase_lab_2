@@ -1,0 +1,28 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 64,
+  "stop_reason": "token_budget",
+  "submitted": null,
+  "wall_clock_s": 288.11,
+  "peak_context_tokens": 42185,
+  "prompt_tokens": 1224331,
+  "completion_tokens": 13243,
+  "cached_prompt_tokens": 1187200,
+  "calls": 63,
+  "cache_hits": 0,
+  "tool_calls": 63,
+  "tool_errors": 0,
+  "policy_stats": {
+    "loop": {
+      "attempts": 3
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "uses_zero_based_index ___________________\n\n    def test_error_message_uses_zero_based_index():\n>       assert validate_all([{\"a\": 1}, {}], [\"a\"]) == [\"record 1: missing a\"]\nE       AssertionError: assert [] == ['record 1: missing a']\nE         \nE         Right contains one more item: 'record 1: missing a'\nE         Use -v to get more diff\n\ntests/hidden/test_bench02_validation_index.py:5: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench02_validation_index.py::test_error_message_uses_zero_based_index\n1 failed in 0.02s\n"
+  },
+  "success": false
+}

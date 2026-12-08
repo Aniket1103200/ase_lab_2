@@ -1,0 +1,1 @@
+Fixed bug where transforms using legacy helpers return None by removing calls to `flatten_record` in several transform classes that no longer needed it. After changes, all tests and checks passed.

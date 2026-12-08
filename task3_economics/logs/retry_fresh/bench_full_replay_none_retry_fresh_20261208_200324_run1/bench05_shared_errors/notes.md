@@ -1,0 +1,1 @@
+Fixed an issue where pipeline errors were incorrectly reporting errors from other runs. Changed the declaration of `errors` in `Pipeline` class to instance variable by using `self.errors`. Project checks confirmed to pass after the fix.

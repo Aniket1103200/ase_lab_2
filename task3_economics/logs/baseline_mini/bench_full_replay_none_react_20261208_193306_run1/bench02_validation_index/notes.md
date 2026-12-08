@@ -1,0 +1,1 @@
+Fixed the index reporting in the validate_all function in src/lumen/validation/rules.py to correctly reflect record numbers in error messages. Updated test validations accordingly. All tests now pass.

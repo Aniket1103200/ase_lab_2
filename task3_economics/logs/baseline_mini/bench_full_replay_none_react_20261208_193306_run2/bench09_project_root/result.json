@@ -1,0 +1,24 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Bug fixed: updated project_root to check for project.toml instead of pyproject.toml, and all tests passed.",
+  "wall_clock_s": 22.2,
+  "peak_context_tokens": 3799,
+  "prompt_tokens": 15940,
+  "completion_tokens": 454,
+  "cached_prompt_tokens": 11648,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.16s\n"
+  },
+  "success": true
+}
